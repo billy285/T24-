@@ -1,0 +1,2339 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>T24 Marketing - 实体商家营销解决方案</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <!-- AOS Animation Library -->
+    <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1E40AF', // 深蓝色
+                        secondary: '#F97316', // 橙色
+                        dark: '#1F2937',
+                        light: '#F9FAFB'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif']
+                    },
+                    boxShadow: {
+                        'custom': '0 4px 20px rgba(0, 0, 0, 0.08)'
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .text-shadow {
+                text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            }
+            .text-shadow-lg {
+                text-shadow: 0 4px 8px rgba(0, 0, 0, 0.12), 0 2px 4px rgba(0, 0, 0, 0.08);
+            }
+            .bg-gradient-primary {
+                background: linear-gradient(135deg, #1E40AF 0%, #3B82F6 100%);
+            }
+            .bg-gradient-secondary {
+                background: linear-gradient(135deg, #F97316 0%, #FDBA74 100%);
+            }
+            .transition-all-300 {
+                transition: all 0.3s ease;
+            }
+            .hover-scale {
+                transition: transform 0.3s ease;
+            }
+            .hover-scale:hover {
+                transform: scale(1.03);
+            }
+            .service-card {
+                transition: all 0.3s ease;
+                border: 1px solid transparent;
+            }
+            .service-card:hover {
+                border-color: #F97316;
+                transform: translateY(-5px);
+            }
+        }
+    </style>
+    
+    <style>
+        /* 自定义滚动条 */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1E40AF;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #1c3879;
+        }
+        
+        /* 平滑滚动 */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* 固定CTA按钮 */
+        .fixed-cta {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 50;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        /* 数字增长动画 */
+        .counter-value {
+            transition: all 0.5s ease;
+        }
+        
+        /* 导航栏滚动效果 */
+        .navbar-scrolled {
+            background-color: white;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-800 bg-gray-50">
+    <!-- 导航栏 -->
+    <nav id="navbar" class="fixed w-full top-0 z-40 transition-all duration-300 bg-transparent">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="#" class="flex items-center space-x-2">
+                <span class="text-primary text-2xl font-bold">T24 Marketing</span>
+            </a>
+            
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="#services" class="text-gray-700 hover:text-primary transition-colors">服务内容</a>
+                <a href="#problems" class="text-gray-700 hover:text-primary transition-colors">痛点分析</a>
+                <a href="#advantages" class="text-gray-700 hover:text-primary transition-colors">我们优势</a>
+                <a href="#process" class="text-gray-700 hover:text-primary transition-colors">合作流程</a>
+                <a href="#faq" class="text-gray-700 hover:text-primary transition-colors">常见问题</a>
+            </div>
+            
+            <div class="flex items-center space-x-4">
+                <a href="tel:509-590-2189" class="hidden md:flex items-center space-x-2 bg-primary text-white px-6 py-2 rounded-full hover:bg-blue-800 transition-colors">
+                    <i class="fa fa-phone"></i>
+                    <span>立即咨询</span>
+                </a>
+                <button id="mobile-menu-button" class="md:hidden text-gray-700 focus:outline-none">
+                    <i class="fa fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- 移动端菜单 -->
+        <div id="mobile-menu" class="md:hidden hidden bg-white shadow-lg absolute w-full">
+            <div class="container mx-auto px-4 py-4 flex flex-col space-y-4">
+                <a href="#services" class="text-gray-700 hover:text-primary transition-colors py-2">服务内容</a>
+                <a href="#problems" class="text-gray-700 hover:text-primary transition-colors py-2">痛点分析</a>
+                <a href="#advantages" class="text-gray-700 hover:text-primary transition-colors py-2">我们优势</a>
+                <a href="#process" class="text-gray-700 hover:text-primary transition-colors py-2">合作流程</a>
+                <a href="#faq" class="text-gray-700 hover:text-primary transition-colors py-2">常见问题</a>
+                <a href="tel:509-590-2189" class="flex items-center justify-center space-x-2 bg-primary text-white px-6 py-2 rounded-full hover:bg-blue-800 transition-colors">
+                    <i class="fa fa-phone"></i>
+                    <span>立即咨询</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 首屏 Hero Section -->
+    <section class="relative pt-24 pb-32 md:pt-32 md:pb-40 overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="https://p5-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/fbc0d419a8cc4ee4ac7c77cda8cc65dc~tplv-a9rns2rl98-image.image?lk3s=8e244e95&rcl=202603262112285F4888B5DDFF03E33BE7&rrcfp=f06b921b&x-expires=1777122768&x-signature=717WKz5sqgeLJJYQhOd7nRaLQUQ%3D" 
+                 alt="T24 Marketing" 
+                 class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-r from-primary/80 to-primary/60"></div>
+        </div>
+        
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="max-w-3xl" data-aos="fade-right" data-aos-duration="1000">
+                <h1 class="text-4xl md:text-6xl font-bold text-white mb-6 leading-tight text-shadow-lg">
+                    你的店不是没有生意，<br>是没有被看到。
+                </h1>
+                
+                <p class="text-xl md:text-2xl text-white/90 mb-8 leading-relaxed">
+                    我们专注帮助美国华人实体商家打造【线上获客系统】，<br>让客户主动找到你，而不是你被动等客。
+                </p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+                    <div class="bg-white/10 backdrop-blur-sm rounded-lg p-5 border border-white/20 hover:bg-white/20 transition-all-300">
+                        <div class="text-secondary text-3xl mb-3">
+                            <i class="fa fa-users"></i>
+                        </div>
+                        <h3 class="text-white font-bold text-lg mb-2">专注华人市场营销</h3>
+                        <p class="text-white/80">懂中文市场，更懂美国本地营销</p>
+                    </div>
+                    
+                    <div class="bg-white/10 backdrop-blur-sm rounded-lg p-5 border border-white/20 hover:bg-white/20 transition-all-300">
+                        <div class="text-secondary text-3xl mb-3">
+                            <i class="fa fa-line-chart"></i>
+                        </div>
+                        <h3 class="text-white font-bold text-lg mb-2">真实引流 + 可追踪数据</h3>
+                        <p class="text-white/80">每一分投入都有明确回报</p>
+                    </div>
+                    
+                    <div class="bg-white/10 backdrop-blur-sm rounded-lg p-5 border border-white/20 hover:bg-white/20 transition-all-300">
+                        <div class="text-secondary text-3xl mb-3">
+                            <i class="fa fa-star"></i>
+                        </div>
+                        <h3 class="text-white font-bold text-lg mb-2">打造商家私域流量</h3>
+                        <p class="text-white/80">不靠平台抽成，建立自己的客户池</p>
+                    </div>
+                </div>
+                
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="tel:509-590-2189" class="bg-secondary hover:bg-orange-600 text-white text-lg font-bold py-4 px-8 rounded-full flex items-center justify-center gap-3 transition-all-300 hover:shadow-lg">
+                        <i class="fa fa-phone"></i>
+                        <span>立即电话咨询</span>
+                    </a>
+                    
+                    <a href="#" class="bg-white hover:bg-gray-100 text-primary text-lg font-bold py-4 px-8 rounded-full flex items-center justify-center gap-3 transition-all-300 hover:shadow-lg">
+                        <i class="fa fa-weixin"></i>
+                        <span>添加微信咨询</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 波浪效果 -->
+        <div class="absolute bottom-0 left-0 w-full">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320">
+                <path fill="#ffffff" fill-opacity="1" d="M0,224L48,213.3C96,203,192,181,288,181.3C384,181,480,203,576,202.7C672,203,768,181,864,181.3C960,181,1056,203,1152,202.7C1248,203,1344,181,1392,170.7L1440,160L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path>
+            </svg>
+        </div>
+    </section>
+
+    <!-- 用户痛点 -->
+    <section id="problems" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">你是否正在面临这些问题？</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    我们深入了解华人实体商家的痛点，提供针对性解决方案
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
+                <div class="bg-gray-50 rounded-xl p-6 shadow-custom hover-scale" data-aos="fade-up" data-aos-delay="100">
+                    <div class="text-red-500 text-2xl mb-4">
+                        <i class="fa fa-times-circle"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Google上搜不到你的店</h3>
+                    <p class="text-gray-600">排名太低，客户搜索相关服务时根本看不到你的店铺信息</p>
+                </div>
+                
+                <div class="bg-gray-50 rounded-xl p-6 shadow-custom hover-scale" data-aos="fade-up" data-aos-delay="200">
+                    <div class="text-red-500 text-2xl mb-4">
+                        <i class="fa fa-times-circle"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">同行业都在你前面</h3>
+                    <p class="text-gray-600">竞争对手排名更高，客户被别人抢走，生意越来越难做</p>
+                </div>
+                
+                <div class="bg-gray-50 rounded-xl p-6 shadow-custom hover-scale" data-aos="fade-up" data-aos-delay="300">
+                    <div class="text-red-500 text-2xl mb-4">
+                        <i class="fa fa-times-circle"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">广告花了钱，但没有效果</h3>
+                    <p class="text-gray-600">投入了广告费用，但没有接到电话、没有客户到店</p>
+                </div>
+                
+                <div class="bg-gray-50 rounded-xl p-6 shadow-custom hover-scale" data-aos="fade-up" data-aos-delay="400">
+                    <div class="text-red-500 text-2xl mb-4">
+                        <i class="fa fa-times-circle"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">有曝光，但没有转化</h3>
+                    <p class="text-gray-600">客户看到了你的店，但没有打电话或导航到店消费</p>
+                </div>
+                
+                <div class="bg-gray-50 rounded-xl p-6 shadow-custom hover-scale" data-aos="fade-up" data-aos-delay="500">
+                    <div class="text-red-500 text-2xl mb-4">
+                        <i class="fa fa-times-circle"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">不会做本地化营销</h3>
+                    <p class="text-gray-600">客户大多数是老外，但你不会做英文本地化营销</p>
+                </div>
+                
+                <div class="bg-gray-50 rounded-xl p-6 shadow-custom hover-scale" data-aos="fade-up" data-aos-delay="600">
+                    <div class="text-red-500 text-2xl mb-4">
+                        <i class="fa fa-times-circle"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">数据完全不清楚</h3>
+                    <p class="text-gray-600">不知道客户是从哪里来的，无法优化营销策略</p>
+                </div>
+            </div>
+            
+            <div class="bg-primary/5 rounded-2xl p-8 md:p-12 border border-primary/20" data-aos="fade-up">
+                <h3 class="text-2xl font-bold text-primary mb-6 text-center">本质问题只有3个：</h3>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-100">
+                        <div class="flex items-center justify-center w-12 h-12 bg-primary/10 rounded-full text-primary text-xl font-bold mb-4">
+                            1
+                        </div>
+                        <h4 class="text-xl font-bold mb-3">排名问题</h4>
+                        <p class="text-gray-600">你的店没有出现在客户搜索结果前面，客户根本看不到你</p>
+                    </div>
+                    
+                    <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-100">
+                        <div class="flex items-center justify-center w-12 h-12 bg-primary/10 rounded-full text-primary text-xl font-bold mb-4">
+                            2
+                        </div>
+                        <h4 class="text-xl font-bold mb-3">转化问题</h4>
+                        <p class="text-gray-600">客户看到了你的店，但没有打电话或导航到店消费</p>
+                    </div>
+                    
+                    <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-100">
+                        <div class="flex items-center justify-center w-12 h-12 bg-primary/10 rounded-full text-primary text-xl font-bold mb-4">
+                            3
+                        </div>
+                        <h4 class="text-xl font-bold mb-3">数据问题</h4>
+                        <p class="text-gray-600">不知道钱花在哪、客户从哪里来，无法持续优化</p>
+                    </div>
+                </div>
+                
+                <div class="mt-8 text-center">
+                    <p class="text-xl font-bold text-primary">我们帮你系统解决这三大核心问题</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 适用于所有实体商家 -->
+    <section class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">适用于所有实体商家</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    我们的服务不仅限于餐厅，而是适合所有需要本地客户的实体商家
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                <div class="bg-white rounded-xl p-6 text-center shadow-custom hover-scale" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fa fa-cutlery text-red-500 text-2xl"></i>
+                    </div>
+                    <h3 class="font-bold text-lg">餐厅 / 外卖店</h3>
+                </div>
+                
+                <div class="bg-white rounded-xl p-6 text-center shadow-custom hover-scale" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-16 h-16 bg-pink-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fa fa-paint-brush text-pink-500 text-2xl"></i>
+                    </div>
+                    <h3 class="font-bold text-lg">美甲店 / 美容院</h3>
+                </div>
+                
+                <div class="bg-white rounded-xl p-6 text-center shadow-custom hover-scale" data-aos="fade-up" data-aos-delay="300">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fa fa-hand-paper-o text-blue-500 text-2xl"></i>
+                    </div>
+                    <h3 class="font-bold text-lg">按摩店 / Spa</h3>
+                </div>
+                
+                <div class="bg-white rounded-xl p-6 text-center shadow-custom hover-scale" data-aos="fade-up" data-aos-delay="400">
+                    <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fa fa-scissors text-green-500 text-2xl"></i>
+                    </div>
+                    <h3 class="font-bold text-lg">理发店</h3>
+                </div>
+                
+                <div class="bg-white rounded-xl p-6 text-center shadow-custom hover-scale" data-aos="fade-up" data-aos-delay="500">
+                    <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fa fa-stethoscope text-purple-500 text-2xl"></i>
+                    </div>
+                    <h3 class="font-bold text-lg">牙医 / 诊所</h3>
+                </div>
+                
+                <div class="bg-white rounded-xl p-6 text-center shadow-custom hover-scale" data-aos="fade-up" data-aos-delay="600">
+                    <div class="w-16 h-16 bg-yellow-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fa fa-wrench text-yellow-500 text-2xl"></i>
+                    </div>
+                    <h3 class="font-bold text-lg">汽修店</h3>
+                </div>
+                
+                <div class="bg-white rounded-xl p-6 text-center shadow-custom hover-scale" data-aos="fade-up" data-aos-delay="700">
+                    <div class="w-16 h-16 bg-indigo-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fa fa-shopping-bag text-indigo-500 text-2xl"></i>
+                    </div>
+                    <h3 class="font-bold text-lg">零售店</h3>
+                </div>
+                
+                <div class="bg-white rounded-xl p-6 text-center shadow-custom hover-scale" data-aos="fade-up" data-aos-delay="800">
+                    <div class="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fa fa-plus text-gray-500 text-2xl"></i>
+                    </div>
+                    <h3 class="font-bold text-lg">其他行业</h3>
+                </div>
+            </div>
+            
+            <div class="mt-12 bg-white rounded-xl p-8 shadow-custom text-center" data-aos="fade-up">
+                <h3 class="text-2xl font-bold mb-4">只要你的客户来自：</h3>
+                <div class="flex flex-wrap justify-center gap-6 mt-6">
+                    <div class="flex items-center bg-gray-50 px-6 py-3 rounded-full">
+                        <i class="fa fa-google text-primary text-2xl mr-3"></i>
+                        <span class="font-bold">Google搜索</span>
+                    </div>
+                    <div class="flex items-center bg-gray-50 px-6 py-3 rounded-full">
+                        <i class="fa fa-map-marker text-primary text-2xl mr-3"></i>
+                        <span class="font-bold">地图</span>
+                    </div>
+                    <div class="flex items-center bg-gray-50 px-6 py-3 rounded-full">
+                        <i class="fa fa-comments text-primary text-2xl mr-3"></i>
+                        <span class="font-bold">本地推荐</span>
+                    </div>
+                </div>
+                <p class="mt-6 text-xl font-bold text-primary">我们都可以帮你提升流量和转化</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 核心价值 -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">我们帮你实现什么结果</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    我们不是做"代运营"，我们是帮你做结果
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
+                <div class="bg-gradient-to-br from-primary/5 to-primary/10 rounded-2xl p-8 border border-primary/20" data-aos="fade-right">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-white text-xl font-bold mr-4">
+                            <i class="fa fa-search"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold">提升关键词排名</h3>
+                    </div>
+                    
+                    <ul class="space-y-4">
+                        <li class="flex items-start">
+                            <i class="fa fa-check-circle text-primary mt-1 mr-3"></i>
+                            <span>让你的店出现在 Google 搜索前列</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-check-circle text-primary mt-1 mr-3"></i>
+                            <span>抢占"附近餐厅 / 美甲 / 按摩"等关键词</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="bg-gradient-to-br from-secondary/5 to-secondary/10 rounded-2xl p-8 border border-secondary/20" data-aos="fade-left">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 bg-secondary rounded-full flex items-center justify-center text-white text-xl font-bold mr-4">
+                            <i class="fa fa-phone"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold">提高转化率</h3>
+                    </div>
+                    
+                    <ul class="space-y-4">
+                        <li class="flex items-start">
+                            <i class="fa fa-check-circle text-secondary mt-1 mr-3"></i>
+                            <span>增加电话点击</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-check-circle text-secondary mt-1 mr-3"></i>
+                            <span>提高导航到店人数</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-check-circle text-secondary mt-1 mr-3"></i>
+                            <span>优化页面，让客户更容易选择你</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
+                <div class="bg-gradient-to-br from-green-50 to-green-100 rounded-2xl p-8 border border-green-200" data-aos="fade-right">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 bg-green-500 rounded-full flex items-center justify-center text-white text-xl font-bold mr-4">
+                            <i class="fa fa-users"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold">获取更多真实客户</h3>
+                    </div>
+                    
+                    <ul class="space-y-4">
+                        <li class="flex items-start">
+                            <i class="fa fa-check-circle text-green-500 mt-1 mr-3"></i>
+                            <span>针对本地英文用户优化</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-check-circle text-green-500 mt-1 mr-3"></i>
+                            <span>吸引真正有消费能力的客户</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="bg-gradient-to-br from-purple-50 to-purple-100 rounded-2xl p-8 border border-purple-200" data-aos="fade-left">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 bg-purple-500 rounded-full flex items-center justify-center text-white text-xl font-bold mr-4">
+                            <i class="fa fa-bar-chart"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold">数据驱动增长</h3>
+                    </div>
+                    
+                    <ul class="space-y-4">
+                        <li class="flex items-start">
+                            <i class="fa fa-check-circle text-purple-500 mt-1 mr-3"></i>
+                            <span>每一笔广告都有数据</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-check-circle text-purple-500 mt-1 mr-3"></i>
+                            <span>每一个客户来源可追踪</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-check-circle text-purple-500 mt-1 mr-3"></i>
+                            <span>持续优化ROI（投入产出比）</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="bg-primary rounded-2xl p-10 text-center text-white" data-aos="fade-up">
+                <h3 class="text-2xl md:text-3xl font-bold mb-6">最终结果只有一个：</h3>
+                <p class="text-2xl md:text-4xl font-bold">
+                    让更多客户打电话给你 + 导航到你店里消费
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 核心服务模块 -->
+    <section id="services" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">我们能为你做什么</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    所有服务均围绕：提升排名 + 提高转化（电话/导航）+ 数据优化
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- 服务1 -->
+                <div class="bg-white rounded-xl overflow-hidden shadow-custom service-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="bg-primary/10 p-6">
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-white mr-4">
+                                <i class="fa fa-google text-xl"></i>
+                            </div>
+                            <h3 class="text-xl font-bold">Google 商家管理</h3>
+                        </div>
+                        <p class="mt-3 text-gray-600">提升本地关键词排名 + 增加电话/导航点击</p>
+                    </div>
+                    
+                    <div class="p-6">
+                        <h4 class="font-bold text-lg mb-3">服务内容：</h4>
+                        <ul class="space-y-2 mb-6">
+                            <li class="flex items-start">
+                                <i class="fa fa-check text-primary mt-1 mr-2"></i>
+                                <span>每周更新 3-5 次（图片/动态/菜单）</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-check text-primary mt-1 mr-2"></i>
+                                <span>关键词优化（餐厅/美甲/按摩等本地词）</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-check text-primary mt-1 mr-2"></i>
+                                <span>评论管理：差评公关 + 好评引导与回复</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-check text-primary mt-1 mr-2"></i>
+                                <span>商家信息优化（营业时间/分类/服务）</span>
+                            </li>
+                        </ul>
+                        
+                        <button class="service-detail-btn w-full py-3 bg-primary/5 text-primary font-bold rounded-lg hover:bg-primary/10 transition-colors" data-service="google">
+                            了解更多
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- 服务2 -->
+                <div class="bg-white rounded-xl overflow-hidden shadow-custom service-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="bg-blue-50 p-6">
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center text-white mr-4">
+                                <i class="fa fa-facebook text-xl"></i>
+                            </div>
+                            <h3 class="text-xl font-bold">Facebook / Instagram</h3>
+                        </div>
+                        <p class="mt-3 text-gray-600">持续曝光 + 建立信任 + 配合广告转化</p>
+                    </div>
+                    
+                    <div class="p-6">
+                        <h4 class="font-bold text-lg mb-3">服务内容：</h4>
+                        <ul class="space-y-2 mb-6">
+                            <li class="flex items-start">
+                                <i class="fa fa-check text-blue-600 mt-1 mr-2"></i>
+                                <span>每周 3-5 次内容发布（图文+短视频）</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-check text-blue-600 mt-1 mr-2"></i>
+                                <span>活动策划（促销/节日）</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-check text-blue-600 mt-1 mr-2"></i>
+                                <span>评论与私信回复（提高互动）</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-check text-blue-600 mt-1 mr-2"></i>
+                                <span>页面视觉统一优化</span>
+                            </li>
+                        </ul>
+                        
+                        <button class="service-detail-btn w-full py-3 bg-blue-50 text-blue-600 font-bold rounded-lg hover:bg-blue-100 transition-colors" data-service="facebook">
+                            了解更多
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- 服务3 -->
+                <div class="bg-white rounded-xl overflow-hidden shadow-custom service-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="bg-black/5 p-6">
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-black rounded-full flex items-center justify-center text-white mr-4">
+                                <i class="fa fa-music text-xl"></i>
+                            </div>
+                            <h3 class="text-xl font-bold">TikTok 商家运营</h3>
+                        </div>
+                        <p class="mt-3 text-gray-600">获取本地流量 + 打爆款视频</p>
+                    </div>
+                    
+                    <div class="p-6">
+                        <h4 class="font-bold text-lg mb-3">服务内容：</h4>
+                        <ul class="space-y-2 mb-6">
+                            <li class="flex items-start">
+                                <i class="fa fa-check text-black mt-1 mr-2"></i>
+                                <span>每周 3-5 条短视频策划与发布</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-check text-black mt-1 mr-2"></i>
+                                <span>探店/真实消费场景内容</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-check text-black mt-1 mr-2"></i>
+                                <span>本地热门标签与流量机制优化</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-check text-black mt-1 mr-2"></i>
+                                <span>爆款视频结构复制</span>
+                            </li>
+                        </ul>
+                        
+                        <button class="service-detail-btn w-full py-3 bg-black/5 text-black font-bold rounded-lg hover:bg-black/10 transition-colors" data-service="tiktok">
+                            了解更多
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- 服务4 -->
+                <div class="bg-white rounded-xl overflow-hidden shadow-custom service-card" data-aos="fade-up" data-aos-delay="400">
+                    <div class="bg-red-50 p-6">
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-red-500 rounded-full flex items-center justify-center text-white mr-4">
+                                <i class="fa fa-book text-xl"></i>
+                            </div>
+                            <h3 class="text-xl font-bold">小红书运营</h3>
+                        </div>
+                        <p class="mt-3 text-gray-600">覆盖华人用户 + 品牌种草</p>
+                    </div>
+                    
+                    <div class="p-6">
+                        <h4 class="font-bold text-lg mb-3">服务内容：</h4>
+                        <ul class="space-y-2 mb-6">
+                            <li class="flex items-start">
+                                <i class="fa fa-check text-red-500 mt-1 mr-2"></i>
+                                <span>每周 3-5 篇种草内容</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-check text-red-500 mt-1 mr-2"></i>
+                                <span>门店体验分享/测评</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-check text-red-500 mt-1 mr-2"></i>
+                                <span>关键词布局（城市+行业）</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-check text-red-500 mt-1 mr-2"></i>
+                                <span>评论互动与引导</span>
+                            </li>
+                        </ul>
+                        
+                        <button class="service-detail-btn w-full py-3 bg-red-50 text-red-500 font-bold rounded-lg hover:bg-red-100 transition-colors" data-service="xiaohongshu">
+                            了解更多
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- 服务5 -->
+                <div class="bg-white rounded-xl overflow-hidden shadow-custom service-card" data-aos="fade-up" data-aos-delay="500">
+                    <div class="bg-red-50 p-6">
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-red-500 rounded-full flex items-center justify-center text-white mr-4">
+                                <i class="fa fa-star text-xl"></i>
+                            </div>
+                            <h3 class="text-xl font-bold">Yelp 商家管理</h3>
+                        </div>
+                        <p class="mt-3 text-gray-600">提升本地用户评价与曝光</p>
+                    </div>
+                    
+                    <div class="p-6">
+                        <h4 class="font-bold text-lg mb-3">服务内容：</h4>
+                        <ul class="space-y-2 mb-6">
+                            <li class="flex items-start">
+                                <i class="fa fa-check text-red-500 mt-1 mr-2"></i>
+                                <span>商家信息完善与统一</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-check text-red-500 mt-1 mr-2"></i>
+                                <span>图片与品牌优化</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-check text-red-500 mt-1 mr-2"></i>
+                                <span>评价管理与回复</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-check text-red-500 mt-1 mr-2"></i>
+                                <span>本地搜索权重优化</span>
+                            </li>
+                        </ul>
+                        
+                        <button class="service-detail-btn w-full py-3 bg-red-50 text-red-500 font-bold rounded-lg hover:bg-red-100 transition-colors" data-service="yelp">
+                            了解更多
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- 服务6 -->
+                <div class="bg-white rounded-xl overflow-hidden shadow-custom service-card" data-aos="fade-up" data-aos-delay="600">
+                    <div class="bg-blue-50 p-6">
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center text-white mr-4">
+                                <i class="fa fa-bullhorn text-xl"></i>
+                            </div>
+                            <h3 class="text-xl font-bold">Google Ads 广告投放</h3>
+                        </div>
+                        <p class="mt-3 text-gray-600">获取精准搜索流量 + 提高电话转化</p>
+                    </div>
+                    
+                    <div class="p-6">
+                        <h4 class="font-bold text-lg mb-3">服务内容：</h4>
+                        <ul class="space-y-2 mb-6">
+                            <li class="flex items-start">
+                                <i class="fa fa-check text-blue-500 mt-1 mr-2"></i>
+                                <span>关键词广告投放（高意向用户）</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-check text-blue-500 mt-1 mr-2"></i>
+                                <span>本地搜索广告（地图/附近）</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-check text-blue-500 mt-1 mr-2"></i>
+                                <span>电话广告优化（Call Ads）</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-check text-blue-500 mt-1 mr-2"></i>
+                                <span>每周广告报告（点击/电话/成本）</span>
+                            </li>
+                        </ul>
+                        
+                        <button class="service-detail-btn w-full py-3 bg-blue-50 text-blue-500 font-bold rounded-lg hover:bg-blue-100 transition-colors" data-service="google-ads">
+                            了解更多
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- 服务7 -->
+                <div class="bg-white rounded-xl overflow-hidden shadow-custom service-card" data-aos="fade-up" data-aos-delay="700">
+                    <div class="bg-blue-50 p-6">
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center text-white mr-4">
+                                <i class="fa fa-ad text-xl"></i>
+                            </div>
+                            <h3 class="text-xl font-bold">Facebook Ads 广告投放</h3>
+                        </div>
+                        <p class="mt-3 text-gray-600">精准人群触达 + 再营销转化</p>
+                    </div>
+                    
+                    <div class="p-6">
+                        <h4 class="font-bold text-lg mb-3">服务内容：</h4>
+                        <ul class="space-y-2 mb-6">
+                            <li class="flex items-start">
+                                <i class="fa fa-check text-blue-600 mt-1 mr-2"></i>
+                                <span>华人/本地用户定向投放</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-check text-blue-600 mt-1 mr-2"></i>
+                                <span>门店周边人群覆盖</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-check text-blue-600 mt-1 mr-2"></i>
+                                <span>再营销（看过但没来的人）</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-check text-blue-600 mt-1 mr-2"></i>
+                                <span>每周广告效果报告</span>
+                            </li>
+                        </ul>
+                        
+                        <button class="service-detail-btn w-full py-3 bg-blue-50 text-blue-600 font-bold rounded-lg hover:bg-blue-100 transition-colors" data-service="facebook-ads">
+                            了解更多
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- 服务8 -->
+                <div class="bg-white rounded-xl overflow-hidden shadow-custom service-card" data-aos="fade-up" data-aos-delay="800">
+                    <div class="bg-purple-50 p-6">
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-purple-600 rounded-full flex items-center justify-center text-white mr-4">
+                                <i class="fa fa-chart-bar text-xl"></i>
+                            </div>
+                            <h3 class="text-xl font-bold">数据分析 & 数据营销</h3>
+                        </div>
+                        <p class="mt-3 text-gray-600">用数据持续提升业绩</p>
+                    </div>
+                    
+                    <div class="p-6">
+                        <h4 class="font-bold text-lg mb-3">服务内容：</h4>
+                        <ul class="space-y-2 mb-6">
+                            <li class="flex items-start">
+                                <i class="fa fa-check text-purple-600 mt-1 mr-2"></i>
+                                <span>客户来源分析（Google / Ads / 社媒）</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-check text-purple-600 mt-1 mr-2"></i>
+                                <span>电话/导航转化数据分析</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-check text-purple-600 mt-1 mr-2"></i>
+                                <span>竞品数据对比</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-check text-purple-600 mt-1 mr-2"></i>
+                                <span>每周数据报告 + 每月优化策略</span>
+                            </li>
+                        </ul>
+                        
+                        <button class="service-detail-btn w-full py-3 bg-purple-50 text-purple-600 font-bold rounded-lg hover:bg-purple-100 transition-colors" data-service="data">
+                            了解更多
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 为什么选择我们 -->
+    <section id="advantages" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">为什么选择我们</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    我们与传统代运营的本质区别
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                <div data-aos="fade-right">
+                    <h3 class="text-2xl font-bold mb-8 flex items-center">
+                        <span class="w-10 h-10 bg-red-100 rounded-full flex items-center justify-center text-red-500 mr-4">
+                            <i class="fa fa-times"></i>
+                        </span>
+                        传统代运营的问题
+                    </h3>
+                    
+                    <div class="space-y-6">
+                        <div class="bg-red-50 rounded-lg p-5 border border-red-100">
+                            <div class="flex items-start">
+                                <i class="fa fa-times-circle text-red-500 mt-1 mr-4 text-xl"></i>
+                                <div>
+                                    <h4 class="font-bold text-lg mb-2">只发内容，不带结果</h4>
+                                    <p class="text-gray-700">每天发内容但没有实际获客，无法追踪转化效果</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-red-50 rounded-lg p-5 border border-red-100">
+                            <div class="flex items-start">
+                                <i class="fa fa-times-circle text-red-500 mt-1 mr-4 text-xl"></i>
+                                <div>
+                                    <h4 class="font-bold text-lg mb-2">没有数据分析</h4>
+                                    <p class="text-gray-700">不知道钱花在哪里，无法优化营销策略</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-red-50 rounded-lg p-5 border border-red-100">
+                            <div class="flex items-start">
+                                <i class="fa fa-times-circle text-red-500 mt-1 mr-4 text-xl"></i>
+                                <div>
+                                    <h4 class="font-bold text-lg mb-2">不懂华人市场</h4>
+                                    <p class="text-gray-700">不了解华人商家的特殊需求和本地市场</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div data-aos="fade-left">
+                    <h3 class="text-2xl font-bold mb-8 flex items-center">
+                        <span class="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center text-green-500 mr-4">
+                            <i class="fa fa-check"></i>
+                        </span>
+                        我们的优势
+                    </h3>
+                    
+                    <div class="space-y-6">
+                        <div class="bg-green-50 rounded-lg p-5 border border-green-100">
+                            <div class="flex items-start">
+                                <i class="fa fa-check-circle text-green-500 mt-1 mr-4 text-xl"></i>
+                                <div>
+                                    <h4 class="font-bold text-lg mb-2">专注华人实体商家</h4>
+                                    <p class="text-gray-700">深入了解华人商家需求，懂双语营销</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-green-50 rounded-lg p-5 border border-green-100">
+                            <div class="flex items-start">
+                                <i class="fa fa-check-circle text-green-500 mt-1 mr-4 text-xl"></i>
+                                <div>
+                                    <h4 class="font-bold text-lg mb-2">结果导向（流量+订单）</h4>
+                                    <p class="text-gray-700">所有服务都围绕实际获客和转化</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-green-50 rounded-lg p-5 border border-green-100">
+                            <div class="flex items-start">
+                                <i class="fa fa-check-circle text-green-500 mt-1 mr-4 text-xl"></i>
+                                <div>
+                                    <h4 class="font-bold text-lg mb-2">数据驱动决策</h4>
+                                    <p class="text-gray-700">每周数据报告，持续优化ROI</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-green-50 rounded-lg p-5 border border-green-100">
+                            <div class="flex items-start">
+                                <i class="fa fa-check-circle text-green-500 mt-1 mr-4 text-xl"></i>
+                                <div>
+                                    <h4 class="font-bold text-lg mb-2">可持续增长模型</h4>
+                                    <p class="text-gray-700">建立商家自己的私域流量，不依赖平台</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 合作流程 -->
+    <section id="process" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">合作流程</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    简单5步，开启你的线上获客系统
+                </p>
+            </div>
+            
+            <div class="relative">
+                <!-- 连接线 -->
+                <div class="hidden md:block absolute left-1/2 top-0 bottom-0 w-1 bg-primary/20 transform -translate-x-1/2"></div>
+                
+                <div class="space-y-12">
+                    <!-- 步骤1 -->
+                    <div class="flex flex-col md:flex-row items-center" data-aos="fade-up">
+                        <div class="md:w-1/2 md:pr-12 md:text-right mb-6 md:mb-0">
+                            <h3 class="text-2xl font-bold mb-3">咨询沟通（免费分析）</h3>
+                            <p class="text-gray-600">我们会了解你的业务情况，分析当前营销问题，并提供初步建议</p>
+                        </div>
+                        
+                        <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center text-white text-2xl font-bold z-10">
+                            1
+                        </div>
+                        
+                        <div class="md:w-1/2 md:pl-12">
+                            <div class="bg-white p-6 rounded-xl shadow-custom">
+                                <ul class="space-y-3">
+                                    <li class="flex items-start">
+                                        <i class="fa fa-check-circle text-primary mt-1 mr-3"></i>
+                                        <span>了解你的业务和目标客户</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fa fa-check-circle text-primary mt-1 mr-3"></i>
+                                        <span>分析当前线上曝光情况</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fa fa-check-circle text-primary mt-1 mr-3"></i>
+                                        <span>免费提供优化建议</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 步骤2 -->
+                    <div class="flex flex-col md:flex-row items-center" data-aos="fade-up" data-aos-delay="100">
+                        <div class="md:w-1/2 md:pr-12 md:text-right mb-6 md:mb-0 order-1 md:order-1">
+                            <div class="bg-white p-6 rounded-xl shadow-custom">
+                                <ul class="space-y-3">
+                                    <li class="flex items-start md:justify-end">
+                                        <span>根据你的需求定制方案</span>
+                                        <i class="fa fa-check-circle text-primary mt-1 ml-3"></i>
+                                    </li>
+                                    <li class="flex items-start md:justify-end">
+                                        <span>明确KPI和目标</span>
+                                        <i class="fa fa-check-circle text-primary mt-1 ml-3"></i>
+                                    </li>
+                                    <li class="flex items-start md:justify-end">
+                                        <span>制定详细执行计划</span>
+                                        <i class="fa fa-check-circle text-primary mt-1 ml-3"></i>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center text-white text-2xl font-bold z-10 order-0 md:order-2">
+                            2
+                        </div>
+                        
+                        <div class="md:w-1/2 md:pl-12 order-2 md:order-3">
+                            <h3 class="text-2xl font-bold mb-3">制定营销方案</h3>
+                            <p class="text-gray-600">根据分析结果，我们会为你量身定制最适合的营销方案</p>
+                        </div>
+                    </div>
+                    
+                    <!-- 步骤3 -->
+                    <div class="flex flex-col md:flex-row items-center" data-aos="fade-up" data-aos-delay="200">
+                        <div class="md:w-1/2 md:pr-12 md:text-right mb-6 md:mb-0">
+                            <h3 class="text-2xl font-bold mb-3">执行运营与广告</h3>
+                            <p class="text-gray-600">我们的团队开始执行方案，包括内容创作、广告投放等</p>
+                        </div>
+                        
+                        <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center text-white text-2xl font-bold z-10">
+                            3
+                        </div>
+                        
+                        <div class="md:w-1/2 md:pl-12">
+                            <div class="bg-white p-6 rounded-xl shadow-custom">
+                                <ul class="space-y-3">
+                                    <li class="flex items-start">
+                                        <i class="fa fa-check-circle text-primary mt-1 mr-3"></i>
+                                        <span>内容创作与发布</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fa fa-check-circle text-primary mt-1 mr-3"></i>
+                                        <span>广告投放与优化</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fa fa-check-circle text-primary mt-1 mr-3"></i>
+                                        <span>评论管理与互动</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 步骤4 -->
+                    <div class="flex flex-col md:flex-row items-center" data-aos="fade-up" data-aos-delay="300">
+                        <div class="md:w-1/2 md:pr-12 md:text-right mb-6 md:mb-0 order-1 md:order-1">
+                            <div class="bg-white p-6 rounded-xl shadow-custom">
+                                <ul class="space-y-3">
+                                    <li class="flex items-start md:justify-end">
+                                        <span>每周数据报告</span>
+                                        <i class="fa fa-check-circle text-primary mt-1 ml-3"></i>
+                                    </li>
+                                    <li class="flex items-start md:justify-end">
+                                        <span>电话/导航转化分析</span>
+                                        <i class="fa fa-check-circle text-primary mt-1 ml-3"></i>
+                                    </li>
+                                    <li class="flex items-start md:justify-end">
+                                        <span>ROI计算与优化</span>
+                                        <i class="fa fa-check-circle text-primary mt-1 ml-3"></i>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center text-white text-2xl font-bold z-10 order-0 md:order-2">
+                            4
+                        </div>
+                        
+                        <div class="md:w-1/2 md:pl-12 order-2 md:order-3">
+                            <h3 class="text-2xl font-bold mb-3">每周数据反馈</h3>
+                            <p class="text-gray-600">我们会提供详细的数据报告，让你清楚了解营销效果</p>
+                        </div>
+                    </div>
+                    
+                    <!-- 步骤5 -->
+                    <div class="flex flex-col md:flex-row items-center" data-aos="fade-up" data-aos-delay="400">
+                        <div class="md:w-1/2 md:pr-12 md:text-right mb-6 md:mb-0">
+                            <h3 class="text-2xl font-bold mb-3">持续优化增长</h3>
+                            <p class="text-gray-600">根据数据反馈，我们会不断优化策略，实现持续增长</p>
+                        </div>
+                        
+                        <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center text-white text-2xl font-bold z-10">
+                            5
+                        </div>
+                        
+                        <div class="md:w-1/2 md:pl-12">
+                            <div class="bg-white p-6 rounded-xl shadow-custom">
+                                <ul class="space-y-3">
+                                    <li class="flex items-start">
+                                        <i class="fa fa-check-circle text-primary mt-1 mr-3"></i>
+                                        <span>策略调整与优化</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fa fa-check-circle text-primary mt-1 mr-3"></i>
+                                        <span>新机会探索</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fa fa-check-circle text-primary mt-1 mr-3"></i>
+                                        <span>持续提升ROI</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 客户案例 -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">客户案例</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    我们帮助众多华人实体商家实现了业绩增长
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- 案例1 -->
+                <div class="bg-gray-50 rounded-xl p-8 shadow-custom hover-scale" data-aos="fade-up" data-aos-delay="100">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center text-red-500 mr-4">
+                            <i class="fa fa-cutlery text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold">某中餐厅</h3>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="font-bold">曝光提升</span>
+                            <span class="text-primary font-bold text-xl">300%</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-3">
+                            <div class="bg-primary h-3 rounded-full" style="width: 90%"></div>
+                        </div>
+                    </div>
+                    
+                    <p class="text-gray-700 mb-6">
+                        通过优化Google商家资料和本地SEO，30天内实现曝光量提升300%，电话咨询增加150%
+                    </p>
+                    
+                    <div class="flex items-center text-sm text-gray-500">
+                        <i class="fa fa-calendar mr-2"></i>
+                        <span>2025年案例</span>
+                    </div>
+                </div>
+                
+                <!-- 案例2 -->
+                <div class="bg-gray-50 rounded-xl p-8 shadow-custom hover-scale" data-aos="fade-up" data-aos-delay="200">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 bg-pink-100 rounded-full flex items-center justify-center text-pink-500 mr-4">
+                            <i class="fa fa-paint-brush text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold">某美甲店</h3>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="font-bold">广告ROI提升</span>
+                            <span class="text-secondary font-bold text-xl">2倍</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-3">
+                            <div class="bg-secondary h-3 rounded-full" style="width: 85%"></div>
+                        </div>
+                    </div>
+                    
+                    <p class="text-gray-700 mb-6">
+                        通过精准的Google Ads投放优化，广告ROI提升2倍，客户到店成本降低40%
+                    </p>
+                    
+                    <div class="flex items-center text-sm text-gray-500">
+                        <i class="fa fa-calendar mr-2"></i>
+                        <span>2025年案例</span>
+                    </div>
+                </div>
+                
+                <!-- 案例3 -->
+                <div class="bg-gray-50 rounded-xl p-8 shadow-custom hover-scale" data-aos="fade-up" data-aos-delay="300">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center text-red-500 mr-4">
+                            <i class="fa fa-fire text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold">某火锅店</h3>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="font-bold">TikTok爆款视频</span>
+                            <span class="text-green-600 font-bold text-xl">10万+</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-3">
+                            <div class="bg-green-600 h-3 rounded-full" style="width: 95%"></div>
+                        </div>
+                    </div>
+                    
+                    <p class="text-gray-700 mb-6">
+                        TikTok爆款视频获得10万+播放，带来大量新客，周末客流量提升40%
+                    </p>
+                    
+                    <div class="flex items-center text-sm text-gray-500">
+                        <i class="fa fa-calendar mr-2"></i>
+                        <span>2025年案例</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">常见问题</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    解答你可能关心的问题
+                </p>
+            </div>
+            
+            <div class="max-w-3xl mx-auto">
+                <div class="space-y-6">
+                    <!-- 问题1 -->
+                    <div class="bg-white rounded-xl shadow-custom overflow-hidden" data-aos="fade-up" data-aos-delay="100">
+                        <button class="faq-toggle w-full flex items-center justify-between p-6 text-left focus:outline-none">
+                            <h3 class="text-xl font-bold">你们和别人有什么不一样？</h3>
+                            <i class="fa fa-plus text-primary transition-transform duration-300"></i>
+                        </button>
+                        <div class="faq-content hidden px-6 pb-6">
+                            <p class="text-gray-700">
+                                我们不仅做内容，更做结果。所有服务都围绕"获客"和"转化"。我们专注华人实体商家，懂双语营销，提供数据驱动的营销方案，每周提供详细数据报告，持续优化ROI。
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- 问题2 -->
+                    <div class="bg-white rounded-xl shadow-custom overflow-hidden" data-aos="fade-up" data-aos-delay="200">
+                        <button class="faq-toggle w-full flex items-center justify-between p-6 text-left focus:outline-none">
+                            <h3 class="text-xl font-bold">多久能看到效果？</h3>
+                            <i class="fa fa-plus text-primary transition-transform duration-300"></i>
+                        </button>
+                        <div class="faq-content hidden px-6 pb-6">
+                            <p class="text-gray-700">
+                                一般2-4周开始有明显数据变化，广告类项目更快。SEO和自然排名需要3-6个月才能看到显著效果，但我们会通过广告投放快速获取流量，同时优化自然排名。
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- 问题3 -->
+                    <div class="bg-white rounded-xl shadow-custom overflow-hidden" data-aos="fade-up" data-aos-delay="300">
+                        <button class="faq-toggle w-full flex items-center justify-between p-6 text-left focus:outline-none">
+                            <h3 class="text-xl font-bold">广告费用怎么算？</h3>
+                            <i class="fa fa-plus text-primary transition-transform duration-300"></i>
+                        </button>
+                        <div class="faq-content hidden px-6 pb-6">
+                            <p class="text-gray-700">
+                                广告费由商家自己控制，我们提供优化策略。你可以根据预算灵活调整广告支出，我们会确保每一分钱都花在刀刃上，提供最佳ROI。
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- 问题4 -->
+                    <div class="bg-white rounded-xl shadow-custom overflow-hidden" data-aos="fade-up" data-aos-delay="400">
+                        <button class="faq-toggle w-full flex items-center justify-between p-6 text-left focus:outline-none">
+                            <h3 class="text-xl font-bold">我不会这些平台怎么办？</h3>
+                            <i class="fa fa-plus text-primary transition-transform duration-300"></i>
+                        </button>
+                        <div class="faq-content hidden px-6 pb-6">
+                            <p class="text-gray-700">
+                                我们全程代运营，你只需要专注做生意。我们会处理所有平台的内容创作、发布、互动和广告投放，你只需要配合提供必要的信息和素材。
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- 问题5 -->
+                    <div class="bg-white rounded-xl shadow-custom overflow-hidden" data-aos="fade-up" data-aos-delay="500">
+                        <button class="faq-toggle w-full flex items-center justify-between p-6 text-left focus:outline-none">
+                            <h3 class="text-xl font-bold">适合哪些行业？</h3>
+                            <i class="fa fa-plus text-primary transition-transform duration-300"></i>
+                        </button>
+                        <div class="faq-content hidden px-6 pb-6">
+                            <p class="text-gray-700">
+                                适合所有需要本地客户的实体商家，包括餐厅、美甲店、美容院、按摩店、理发店、牙医诊所、汽修店、零售店等。只要你的客户来自Google搜索、地图或本地推荐，我们都能帮你。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 强转化区 -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="bg-gradient-to-r from-primary to-blue-600 rounded-3xl p-10 md:p-16 text-white relative overflow-hidden" data-aos="fade-up">
+                <!-- 装饰元素 -->
+                <div class="absolute top-0 right-0 w-1/3 h-full opacity-10">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path>
+                    </svg>
+                </div>
+                
+                <div class="relative z-10">
+                    <div class="text-center mb-10">
+                        <h2 class="text-3xl md:text-5xl font-bold mb-6">现在就开始，让客户主动找到你</h2>
+                        <p class="text-xl text-white/90 max-w-3xl mx-auto">
+                            限时提供【免费店铺诊断】，帮你分析当前营销状况，找出问题所在
+                        </p>
+                    </div>
+                    
+                    <div class="flex flex-col md:flex-row gap-6 justify-center items-center">
+                        <a href="tel:509-590-2189" class="bg-white text-primary hover:bg-gray-100 text-lg font-bold py-4 px-10 rounded-full flex items-center justify-center gap-3 transition-all-300 hover:shadow-lg w-full md:w-auto">
+                            <i class="fa fa-phone"></i>
+                            <span>立即电话咨询</span>
+                        </a>
+                        
+                        <button id="wechat-cta-button" class="flex flex-col items-center bg-transparent border-2 border-white rounded-full w-24 h-24 hover:bg-white/10 transition-all-300">
+                            <div class="w-20 h-20 bg-white rounded-full flex items-center justify-center">
+                                <div class="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center">
+                                    <span class="text-primary font-bold">微信</span>
+                                </div>
+                            </div>
+                        </button>
+                    </div>
+                    
+                    <div class="mt-12 bg-white/10 backdrop-blur-sm rounded-xl p-6 max-w-2xl mx-auto">
+                        <h3 class="text-xl font-bold mb-4 text-center">免费诊断内容包括：</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="flex items-start">
+                                <i class="fa fa-check-circle text-white mt-1 mr-3"></i>
+                                <span>Google排名分析</span>
+                            </div>
+                            <div class="flex items-start">
+                                <i class="fa fa-check-circle text-white mt-1 mr-3"></i>
+                                <span>竞争对手对比</span>
+                            </div>
+                            <div class="flex items-start">
+                                <i class="fa fa-check-circle text-white mt-1 mr-3"></i>
+                                <span>客户来源分析</span>
+                            </div>
+                            <div class="flex items-start">
+                                <i class="fa fa-check-circle text-white mt-1 mr-3"></i>
+                                <span>优化建议方案</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="md:col-span-1">
+                    <h3 class="text-2xl font-bold mb-6">T24 Marketing</h3>
+                    <p class="text-gray-400">
+                        专注美国华人实体商家增长
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-4">联系方式</h4>
+                    <ul class="space-y-3">
+                        <li class="flex items-center">
+                            <i class="fa fa-phone mr-3 text-secondary"></i>
+                            <a href="tel:509-590-2189" class="text-gray-400 hover:text-white transition-colors">509-590-2189</a>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa fa-weixin mr-3 text-secondary"></i>
+                            <span class="text-gray-400">Billy202020</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa fa-globe mr-3 text-secondary"></i>
+                            <a href="http://www.t24-marketing.com" target="_blank" class="text-gray-400 hover:text-white transition-colors">www.t24-marketing.com</a>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-4">服务项目</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Google商家管理</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">社交媒体运营</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">广告投放优化</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">数据分析服务</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-4">关注我们</h4>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-secondary transition-colors">
+                            <i class="fa fa-facebook"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-secondary transition-colors">
+                            <i class="fa fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-secondary transition-colors">
+                            <i class="fa fa-tiktok"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-secondary transition-colors">
+                            <i class="fa fa-weibo"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-12 pt-8 text-center text-gray-500">
+                <p>&copy; 2025 T24 Marketing Inc. 保留所有权利</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 固定CTA按钮 -->
+    <div class="fixed-cta">
+        <a href="tel:509-590-2189" class="w-14 h-14 bg-secondary rounded-full flex items-center justify-center text-white shadow-lg hover:bg-orange-600 transition-colors">
+            <i class="fa fa-phone text-xl"></i>
+        </a>
+        <a href="#" class="w-14 h-14 bg-green-500 rounded-full flex items-center justify-center text-white shadow-lg hover:bg-green-600 transition-colors">
+            <i class="fa fa-weixin text-xl"></i>
+        </a>
+    </div>
+
+    <!-- 微信号弹窗 -->
+    <div id="wechat-modal" class="fixed inset-0 z-50 hidden">
+        <div class="absolute inset-0 bg-black/50 backdrop-blur-sm"></div>
+        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-full max-w-md">
+            <div class="bg-white rounded-xl shadow-2xl mx-4">
+                <div class="p-6 border-b border-gray-200 flex justify-between items-center">
+                    <h3 class="text-2xl font-bold text-gray-900">添加微信咨询</h3>
+                    <button id="close-wechat-modal" class="text-gray-500 hover:text-gray-700 text-2xl focus:outline-none">
+                        <i class="fa fa-times"></i>
+                    </button>
+                </div>
+                <div class="p-8 text-center">
+                    <div class="w-32 h-32 bg-gray-100 rounded-xl mx-auto mb-6 flex items-center justify-center">
+                        <i class="fa fa-qrcode text-6xl text-gray-400"></i>
+                    </div>
+                    <p class="text-gray-600 mb-2">扫描二维码或添加微信号</p>
+                    <p class="text-2xl font-bold text-primary mb-4">Billy202020</p>
+                    <p class="text-gray-500 text-sm">添加时请备注"营销咨询"</p>
+                </div>
+                <div class="p-6 border-t border-gray-200">
+                    <a href="tel:509-590-2189" class="block w-full bg-primary hover:bg-blue-800 text-white font-bold py-3 px-8 rounded-full text-center transition-all-300">
+                        <i class="fa fa-phone mr-2"></i>
+                        或拨打电话咨询
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 服务详情弹窗 -->
+    <div id="service-modal" class="fixed inset-0 z-50 hidden">
+        <div class="absolute inset-0 bg-black/50 backdrop-blur-sm"></div>
+        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-full max-w-4xl max-h-[90vh] overflow-y-auto">
+            <div class="bg-white rounded-xl shadow-2xl">
+                <div class="p-6 border-b border-gray-200 flex justify-between items-center">
+                    <h3 id="modal-title" class="text-2xl font-bold"></h3>
+                    <button id="close-modal" class="text-gray-500 hover:text-gray-700 text-2xl focus:outline-none">
+                        <i class="fa fa-times"></i>
+                    </button>
+                </div>
+                <div id="modal-content" class="p-6">
+                    <!-- 内容将通过JavaScript动态填充 -->
+                </div>
+                <div class="p-6 border-t border-gray-200 flex justify-center">
+                    <a href="tel:509-590-2189" class="bg-primary hover:bg-blue-800 text-white font-bold py-3 px-8 rounded-full flex items-center justify-center gap-3 transition-all-300">
+                        <i class="fa fa-phone"></i>
+                        <span>立即咨询</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 初始化AOS动画库
+        document.addEventListener('DOMContentLoaded', function() {
+            AOS.init({
+                duration: 800,
+                easing: 'ease-in-out',
+                once: true
+            });
+            
+            // 导航栏滚动效果
+            const navbar = document.getElementById('navbar');
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('navbar-scrolled');
+                } else {
+                    navbar.classList.remove('navbar-scrolled');
+                }
+            });
+            
+            // 移动端菜单
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            
+            mobileMenuButton.addEventListener('click', function() {
+                mobileMenu.classList.toggle('hidden');
+            });
+            
+            // FAQ手风琴效果
+            const faqToggles = document.querySelectorAll('.faq-toggle');
+            
+            faqToggles.forEach(toggle => {
+                toggle.addEventListener('click', function() {
+                    const content = this.nextElementSibling;
+                    const icon = this.querySelector('i');
+                    
+                    content.classList.toggle('hidden');
+                    icon.classList.toggle('fa-plus');
+                    icon.classList.toggle('fa-minus');
+                    icon.classList.toggle('rotate-45');
+                });
+            });
+            
+            // 服务详情弹窗
+            const serviceButtons = document.querySelectorAll('.service-detail-btn');
+            const serviceModal = document.getElementById('service-modal');
+            const modalTitle = document.getElementById('modal-title');
+            const modalContent = document.getElementById('modal-content');
+            const closeModal = document.getElementById('close-modal');
+            
+            // 服务详情数据
+            const serviceDetails = {
+                google: {
+                    title: "Google 商家管理详情",
+                    content: `
+                        <div class="space-y-6">
+                            <div>
+                                <h4 class="text-xl font-bold mb-3">目标：提升本地关键词排名 + 增加电话/导航点击</h4>
+                                <p class="text-gray-600">Google商家资料是本地商家最重要的线上资产，也是客户找到你的主要入口</p>
+                            </div>
+                            
+                            <div>
+                                <h4 class="text-lg font-bold mb-3">服务内容：</h4>
+                                <ul class="space-y-3">
+                                    <li class="flex items-start">
+                                        <i class="fa fa-check-circle text-primary mt-1 mr-3"></i>
+                                        <div>
+                                            <span class="font-bold">每周更新 3-5 次</span>
+                                            <p class="text-gray-600">持续更新图片、动态、菜单等内容，保持活跃度</p>
+                                        </div>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fa fa-check-circle text-primary mt-1 mr-3"></i>
+                                        <div>
+                                            <span class="font-bold">关键词优化</span>
+                                            <p class="text-gray-600">针对"附近餐厅/美甲/按摩"等本地关键词进行优化</p>
+                                        </div>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fa fa-check-circle text-primary mt-1 mr-3"></i>
+                                        <div>
+                                            <span class="font-bold">评论管理</span>
+                                            <p class="text-gray-600">差评公关处理，好评引导与专业回复</p>
+                                        </div>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fa fa-check-circle text-primary mt-1 mr-3"></i>
+                                        <div>
+                                            <span class="font-bold">商家信息优化</span>
+                                            <p class="text-gray-600">营业时间、分类、服务等信息完善</p>
+                                        </div>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fa fa-check-circle text-primary mt-1 mr-3"></i>
+                                        <div>
+                                            <span class="font-bold">图片与门店展示优化</span>
+                                            <p class="text-gray-600">提高点击率和用户体验</p>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                            
+                            <div>
+                                <h4 class="text-lg font-bold mb-3">转化优化：</h4>
+                                <ul class="space-y-3">
+                                    <li class="flex items-start">
+                                        <i class="fa fa-check-circle text-secondary mt-1 mr-3"></i>
+                                        <span>电话按钮点击优化</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fa fa-check-circle text-secondary mt-1 mr-3"></i>
+                                        <span>导航入口优化</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            
+                            <div>
+                                <h4 class="text-lg font-bold mb-3">数据与运营：</h4>
+                                <ul class="space-y-3">
+                                    <li class="flex items-start">
+                                        <i class="fa fa-check-circle text-purple-600 mt-1 mr-3"></i>
+                                        <span>每周数据分析报告（曝光/点击/电话/导航）</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fa fa-check-circle text-purple-600 mt-1 mr-3"></i>
+                                        <span>竞品排名对比分析</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fa fa-check-circle text-purple-600 mt-1 mr-3"></i>
+                                        <span>定期电话回访沟通优化方向</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            
+                            <div class="bg-gray-50 p-6 rounded-xl">
+                                <h4 class="text-lg font-bold mb-3">预期效果：</h4>
+                                <ul class="space-y-2">
+                                    <li class="flex items-center">
+                                        <i class="fa fa-arrow-up text-green-600 mr-3"></i>
+                                        <span>Google搜索排名提升30-50位</span>
+                                    </li>
+                                    <li class="flex items-center">
+                                        <i class="fa fa-arrow-up text-green-600 mr-3"></i>
+                                        <span>电话咨询增加30-100%</span>
+                                    </li>
+                                    <li class="flex items-center">
+                                        <i class="fa fa-arrow-up text-green-600 mr-3"></i>
+                                        <span>导航到店人数增加20-80%</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    `
+                },
+                facebook: {
+                    title: "Facebook / Instagram 商家运营详情",
+                    content: `
+                        <div class="space-y-6">
+                            <div>
+                                <h4 class="text-xl font-bold mb-3">目标：持续曝光 + 建立信任 + 配合广告转化</h4>
+                                <p class="text-gray-600">通过社交媒体建立品牌形象，增强客户信任度，引导客户到店消费</p>
+                            </div>
+                            
+                            <div>
+                                <h4 class="text-lg font-bold mb-3">服务内容：</h4>
+                                <ul class="space-y-3">
+                                    <li class="flex items-start">
+                                        <i class="fa fa-check-circle text-blue-600 mt-1 mr-3"></i>
+                                        <div>
+                                            <span class="font-bold">每周 3-5 次内容发布</span>
+                                            <p class="text-gray-600">图文+短视频内容，保持账号活跃度</p>
+                                        </div>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fa fa-check-circle text-blue-600 mt-1 mr-3"></i>
+                                        <div>
+                                            <span class="font-bold">活动策划</span>
+                                            <p class="text-gray-600">促销活动、节日营销等策划与执行</p>
+                                        </div>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fa fa-check-circle text-blue-600 mt-1 mr-3"></i>
+                                        <div>
+                                            <span class="font-bold">评论与私信回复</span>
+                                            <p class="text-gray-600">提高用户互动率和满意度</p>
+                                        </div>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fa fa-check-circle text-blue-600 mt-1 mr-3"></i>
+                                        <div>
+                                            <span class="font-bold">页面视觉统一优化</span>
+                                            <p class="text-gray-600">提升品牌专业形象</p>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                            
+                            <div>
+                                <h4 class="text-lg font-bold mb-3">转化配合：</h4>
+                                <ul class="space-y-3">
+                                    <li class="flex items-start">
+                                        <i class="fa fa-check-circle text-secondary mt-1 mr-3"></i>
+                                        <span>引导用户点击电话/导航</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fa fa-check-circle text-secondary mt-1 mr-3"></i>
+                                        <span>引导进入Google商家页面</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            
+                            <div>
+                                <h4 class="text-lg font-bold mb-3">数据与优化：</h4>
+                                <ul class="space-y-3">
+                                    <li class="flex items-start">
+                                        <i class="fa fa-check-circle text-purple-600 mt-1 mr-3"></i>
+                                        <span>每周运营数据报告</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fa fa-check-circle text-purple-600 mt-1 mr-3"></i>
+                                        <span>粉丝增长与互动分析</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fa fa-check-circle text-purple-600 mt-1 mr-3"></i>
+                                        <span>内容优化策略调整</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            
+                            <div class="bg-gray-50 p-6 rounded-xl">
+                                <h4 class="text-lg font-bold mb-3">预期效果：</h4>
+                                <ul class="space-y-2">
+                                    <li class="flex items-center">
+                                        <i class="fa fa-arrow-up text-green-600 mr-3"></i>
+                                        <span>粉丝增长20-50%</span>
+                                    </li>
+                                    <li class="flex items-center">
+                                        <i class="fa fa-arrow-up text-green-600 mr-3"></i>
+                                        <span>互动率提升50-100%</span>
+                                    </li>
+                                    <li class="flex items-center">
+                                        <i class="fa fa-arrow-up text-green-600 mr-3"></i>
+                                        <span>品牌知名度显著提升</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    `
+                },
+                tiktok: {
+                    title: "TikTok 商家运营详情",
+                    content: `
+                        <div class="space-y-6">
+                            <div>
+                                <h4 class="text-xl font-bold mb-3">目标：获取本地流量 + 打爆款视频</h4>
+                                <p class="text-gray-600">TikTok是获取年轻用户和本地流量的重要平台，通过短视频展示店铺特色</p>
+                            </div>
+                            
+                            <div>
+                                <h4 class="text-lg font-bold mb-3">服务内容：</h4>
+                                <ul class="space-y-3">
+                                    <li class="flex items-start">
+                                        <i class="fa fa-check-circle text-black mt-1 mr-3"></i>
+                                        <div>
+                                            <span class="font-bold">每周 3-5 条短视频策划与发布</span>
+                                            <p class="text-gray-600">高质量短视频内容创作</p>
+                                        </div>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fa fa-check-circle text-black mt-1 mr-3"></i>
+                                        <div>
+                                            <span class="font-bold">探店/真实消费场景内容</span>
+                                            <p class="text-gray-600">展示真实服务和产品</p>
+                                        </div>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fa fa-check-circle text-black mt-1 mr-3"></i>
+                                        <div>
+                                            <span class="font-bold">本地热门标签与流量机制优化</span>
+                                            <p class="text-gray-600">提高视频曝光率</p>
+                                        </div>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fa fa-check-circle text-black mt-1 mr-3"></i>
+                                        <div>
+                                            <span class="font-bold">爆款视频结构复制</span>
+                                            <p class="text-gray-600">复制成功视频模式，持续获取流量</p>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                            
+                            <div>
+                                <h4 class="text-lg font-bold mb-3">转化设计：</h4>
+                                <ul class="space-y-3">
+                                    <li class="flex items-start">
+                                        <i class="fa fa-check-circle text-secondary mt-1 mr-3"></i>
+                                        <span>视频引导用户搜索店名</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fa fa-check-circle text-secondary mt-1 mr-3"></i>
+                                        <span>引导导航到店/电话咨询</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            
+                            <div>
+                                <h4 class="text-lg font-bold mb-3">数据与优化：</h4>
+                                <ul class="space-y-3">
+                                    <li class="flex items-start">
+                                        <i class="fa fa-check-circle text-purple-600 mt-1 mr-3"></i>
+                                        <span>视频播放/转化分析</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fa fa-check-circle text-purple-600 mt-1 mr-3"></i>
+                                        <span>内容模型持续优化</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            
+                            <div class="bg-gray-50 p-6 rounded-xl">
+                                <h4 class="text-lg font-bold mb-3">预期效果：</h4>
+                                <ul class="space-y-2">
+                                    <li class="flex items-center">
+                                        <i class="fa fa-arrow-up text-green-600 mr-3"></i>
+                                        <span>单视频播放量5000-50000+</span>
+                                    </li>
+                                    <li class="flex items-center">
+                                        <i class="fa fa-arrow-up text-green-600 mr-3"></i>
+                                        <span>粉丝增长100-500+每月</span>
+                                    </li>
+                                    <li class="flex items-center">
+                                        <i class="fa fa-arrow-up text-green-600 mr-3"></i>
+                                        <span>年轻客户群体显著增加</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    `
+                },
+                xiaohongshu: {
+                    title: "小红书运营详情",
+                    content: `
+                        <div class="space-y-6">
+                            <div>
+                                <h4 class="text-xl font-bold mb-3">目标：覆盖华人用户 + 品牌种草</h4>
+                                <p class="text-gray-600">小红书是华人用户的重要平台，通过种草内容吸引华人客户</p>
+                            </div>
+                            
+                            <div>
+                                <h4 class="text-lg font-bold mb-3">服务内容：</h4>
+                                <ul class="space-y-3">
+                                    <li class="flex items-start">
+                                        <i class="fa fa-check-circle text-red-500 mt-1 mr-3"></i>
+                                        <div>
+                                            <span class="font-bold">每周 3-5 篇种草内容</span>
+                                            <p class="text-gray-600">高质量图文内容创作</p>
+                                        </div>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fa fa-check-circle text-red-500 mt-1 mr-3"></i>
+                                        <div>
+                                            <span class="font-bold">门店体验分享/测评</span>
+                                            <p class="text-gray-600">真实体验内容，增强可信度</p>
+                                        </div>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fa fa-check-circle text-red-500 mt-1 mr-3"></i>
+                                        <div>
+                                            <span class="font-bold">关键词布局（城市+行业）</span>
+                                            <p class="text-gray-600">提高搜索曝光率</p>
+                                        </div>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fa fa-check-circle text-red-500 mt-1 mr-3"></i>
+                                        <div>
+                                            <span class="font-bold">评论互动与引导</span>
+                                            <p class="text-gray-600">提高内容互动率</p>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                            
+                            <div>
+                                <h4 class="text-lg font-bold mb-3">转化路径：</h4>
+                                <ul class="space-y-3">
+                                    <li class="flex items-start">
+                                        <i class="fa fa-check-circle text-secondary mt-1 mr-3"></i>
+                                        <span>引导用户搜索Google</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fa fa-check-circle text-secondary mt-1 mr-3"></i>
+                                        <span>引导到店消费</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            
+                            <div>
+                                <h4 class="text-lg font-bold mb-3">数据与优化：</h4>
+                                <ul class="space-y-3">
+                                    <li class="flex items-start">
+                                        <i class="fa fa-check-circle text-purple-600 mt-1 mr-3"></i>
+                                        <span>内容曝光与转化分析</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fa fa-check-circle text-purple-600 mt-1 mr-3"></i>
+                                        <span>用户画像分析</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            
+                            <div class="bg-gray-50 p-6 rounded-xl">
+                                <h4 class="text-lg font-bold mb-3">预期效果：</h4>
+                                <ul class="space-y-2">
+                                    <li class="flex items-center">
+                                        <i class="fa fa-arrow-up text-green-600 mr-3"></i>
+                                        <span>单篇笔记曝光5000-20000+</span>
+                                    </li>
+                                    <li class="flex items-center">
+                                        <i class="fa fa-arrow-up text-green-600 mr-3"></i>
+                                        <span>华人客户增长20-50%</span>
+                                    </li>
+                                    <li class="flex items-center">
+                                        <i class="fa fa-arrow-up text-green-600 mr-3"></i>
+                                        <span>品牌在华人群体中知名度提升</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    `
+                },
+                apple: {
+                    title: "Apple Maps 商家管理详情",
+                    content: `
+                        <div class="space-y-6">
+                            <div>
+                                <h4 class="text-xl font-bold mb-3">目标：提升苹果用户搜索曝光</h4>
+                                <p class="text-gray-600">Apple Maps是苹果用户的重要导航工具，优化商家信息提高曝光率</p>
+                            </div>
+                            
+                            <div>
+                                <h4 class="text-lg font-bold mb-3">服务内容：</h4>
+                                <ul class="space-y-3">
+                                    <li class="flex items-start">
+                                        <i class="fa fa-check-circle text-gray-700 mt-1 mr-3"></i>
+                                        <div>
+                                            <span class="font-bold">商家信息完善与统一</span>
+                                            <p class="text-gray-600">确保信息准确性和完整性</p>
+                                        </div>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fa fa-check-circle text-gray-700 mt-1 mr-3"></i>
+                                        <div>
+                                            <span class="font-bold">图片与品牌优化</span>
+                                            <p class="text-gray-600">提升视觉吸引力</p>
+                                        </div>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fa fa-check-circle text-gray-700 mt-1 mr-3"></i>
+                                        <div>
+                                            <span class="font-bold">本地搜索权重优化</span>
+                                            <p class="text-gray-600">提高搜索排名</p>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                            
+                            <div>
+                                <h4 class="text-lg font-bold mb-3">数据与优化：</h4>
+                                <ul class="space-y-3">
+                                    <li class="flex items-start">
+                                        <i class="fa fa-check-circle text-purple-600 mt-1 mr-3"></i>
+                                        <span>曝光与点击分析</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fa fa-check-circle text-purple-600 mt-1 mr-3"></i>
+                                        <span>用户行为分析</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            
+                            <div class="bg-gray-50 p-6 rounded-xl">
+                                <h4 class="text-lg font-bold mb-3">预期效果：</h4>
+                                <ul class="space-y-2">
+                                    <li class="flex items-center">
+                                        <i class="fa fa-arrow-up text-green-600 mr-3"></i>
+                                        <span>Apple Maps曝光提升30-60%</span>
+                                    </li>
+                                    <li class="flex items-center">
+                                        <i class="fa fa-arrow-up text-green-600 mr-3"></i>
+                                        <span>苹果用户导航到店增加20-40%</span>
+                                    </li>
+                                    <li class="flex items-center">
+                                        <i class="fa fa-arrow-up text-green-600 mr-3"></i>
+                                        <span>覆盖更多高端用户群体</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    `
+                },
+                "google-ads": {
+                    title: "Google Ads 广告投放详情",
+                    content: `
+                        <div class="space-y-6">
+                            <div>
+                                <h4 class="text-xl font-bold mb-3">目标：获取精准搜索流量 + 提高电话转化</h4>
+                                <p class="text-gray-600">通过Google Ads快速获取高意向客户，提高电话咨询和到店转化</p>
+                            </div>
+                            
+                            <div>
+                                <h4 class="text-lg font-bold mb-3">服务内容：</h4>
+                                <ul class="space-y-3">
+                                    <li class="flex items-start">
+                                        <i class="fa fa-check-circle text-blue-500 mt-1 mr-3"></i>
+                                        <div>
+                                            <span class="font-bold">关键词广告投放</span>
+                                            <p class="text-gray-600">针对高意向用户的搜索关键词进行投放</p>
+                                        </div>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fa fa-check-circle text-blue-500 mt-1 mr-3"></i>
+                                        <div>
+                                            <span class="font-bold">本地搜索广告</span>
+                                            <p class="text-gray-600">地图和附近搜索广告优化</p>
+                                        </div>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fa fa-check-circle text-blue-500 mt-1 mr-3"></i>
+                                        <div>
+                                            <span class="font-bold">电话广告优化</span>
+                                            <p class="text-gray-600">Call Ads专门优化，提高电话咨询量</p>
+                                        </div>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fa fa-check-circle text-blue-500 mt-1 mr-3"></i>
+                                        <div>
+                                            <span class="font-bold">广告素材与文案优化</span>
+                                            <p class="text-gray-600">提高点击率和转化率</p>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                            
+                            <div>
+                                <h4 class="text-lg font-bold mb-3">转化优化：</h4>
+                                <ul class="space-y-3">
+                                    <li class="flex items-start">
+                                        <i class="fa fa-check-circle text-secondary mt-1 mr-3"></i>
+                                        <span>提高电话点击率</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fa fa-check-circle text-secondary mt-1 mr-3"></i>
+                                        <span>提高导航转化</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            
+                            <div>
+                                <h4 class="text-lg font-bold mb-3">数据与优化：</h4>
+                                <ul class="space-y-3">
+                                    <li class="flex items-start">
+                                        <i class="fa fa-check-circle text-purple-600 mt-1 mr-3"></i>
+                                        <span>每周广告报告（点击/电话/成本）</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fa fa-check-circle text-purple-600 mt-1 mr-3"></i>
+                                        <span>ROI优化</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fa fa-check-circle text-purple-600 mt-1 mr-3"></i>
+                                        <span>持续调整投放策略</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            
+                            <div class="bg-gray-50 p-6 rounded-xl">
+                                <h4 class="text-lg font-bold mb-3">预期效果：</h4>
+                                <ul class="space-y-2">
+                                    <li class="flex items-center">
+                                        <i class="fa fa-arrow-up text-green-600 mr-3"></i>
+                                        <span>电话咨询增加50-200%</span>
+                                    </li>
+                                    <li class="flex items-center">
+                                        <i class="fa fa-arrow-up text-green-600 mr-3"></i>
+                                        <span>获客成本降低20-40%</span>
+                                    </li>
+                                    <li class="flex items-center">
+                                        <i class="fa fa-arrow-up text-green-600 mr-3"></i>
+                                        <span>广告ROI提升50-100%</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    `
+                },
+                "facebook-ads": {
+                    title: "Facebook Ads 广告投放详情",
+                    content: `
+                        <div class="space-y-6">
+                            <div>
+                                <h4 class="text-xl font-bold mb-3">目标：精准人群触达 + 再营销转化</h4>
+                                <p class="text-gray-600">通过Facebook和Instagram广告精准触达目标客户，提高品牌知名度和转化率</p>
+                            </div>
+                            
+                            <div>
+                                <h4 class="text-lg font-bold mb-3">服务内容：</h4>
+                                <ul class="space-y-3">
+                                    <li class="flex items-start">
+                                        <i class="fa fa-check-circle text-blue-600 mt-1 mr-3"></i>
+                                        <div>
+                                            <span class="font-bold">华人/本地用户定向投放</span>
+                                            <p class="text-gray-600">精准定位目标客户群体</p>
+                                        </div>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fa fa-check-circle text-blue-600 mt-1 mr-3"></i>
+                                        <div>
+                                            <span class="font-bold">门店周边人群覆盖</span>
+                                            <p class="text-gray-600">覆盖3-5公里范围内的潜在客户</p>
+                                        </div>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fa fa-check-circle text-blue-600 mt-1 mr-3"></i>
+                                        <div>
+                                            <span class="font-bold">再营销</span>
+                                            <p class="text-gray-600">针对看过但没来的用户进行再营销</p>
+                                        </div>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fa fa-check-circle text-blue-600 mt-1 mr-3"></i>
+                                        <div>
+                                            <span class="font-bold">广告创意制作</span>
+                                            <p class="text-gray-600">图片和视频广告创意制作</p>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                            
+                            <div>
+                                <h4 class="text-lg font-bold mb-3">转化设计：</h4>
+                                <ul class="space-y-3">
+                                    <li class="flex items-start">
+                                        <i class="fa fa-check-circle text-secondary mt-1 mr-3"></i>
+                                        <span>引导点击电话</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fa fa-check-circle text-secondary mt-1 mr-3"></i>
+                                        <span>引导到Google页面</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            
+                            <div>
+                                <h4 class="text-lg font-bold mb-3">数据与优化：</h4>
+                                <ul class="space-y-3">
+                                    <li class="flex items-start">
+                                        <i class="fa fa-check-circle text-purple-600 mt-1 mr-3"></i>
+                                        <span>每周广告效果报告</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fa fa-check-circle text-purple-600 mt-1 mr-3"></i>
+                                        <span>成本与转化优化</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            
+                            <div class="bg-gray-50 p-6 rounded-xl">
+                                <h4 class="text-lg font-bold mb-3">预期效果：</h4>
+                                <ul class="space-y-2">
+                                    <li class="flex items-center">
+                                        <i class="fa fa-arrow-up text-green-600 mr-3"></i>
+                                        <span>品牌曝光增加100-500%</span>
+                                    </li>
+                                    <li class="flex items-center">
+                                        <i class="fa fa-arrow-up text-green-600 mr-3"></i>
+                                        <span>新客户增长30-80%</span>
+                                    </li>
+                                    <li class="flex items-center">
+                                        <i class="fa fa-arrow-up text-green-600 mr-3"></i>
+                                        <span>广告转化率提升20-50%</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    `
+                },
+                data: {
+                    title: "数据分析 & 数据营销详情",
+                    content: `
+                        <div class="space-y-6">
+                            <div>
+                                <h4 class="text-xl font-bold mb-3">目标：用数据持续提升业绩</h4>
+                                <p class="text-gray-600">通过数据分析发现问题，优化营销策略，持续提升ROI</p>
+                            </div>
+                            
+                            <div>
+                                <h4 class="text-lg font-bold mb-3">服务内容：</h4>
+                                <ul class="space-y-3">
+                                    <li class="flex items-start">
+                                        <i class="fa fa-check-circle text-purple-600 mt-1 mr-3"></i>
+                                        <div>
+                                            <span class="font-bold">客户来源分析</span>
+                                            <p class="text-gray-600">分析客户从Google、Ads、社交媒体等不同渠道的来源情况</p>
+                                        </div>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fa fa-check-circle text-purple-600 mt-1 mr-3"></i>
+                                        <div>
+                                            <span class="font-bold">电话/导航转化数据分析</span>
+                                            <p class="text-gray-600">分析不同渠道的转化效果</p>
+                                        </div>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fa fa-check-circle text-purple-600 mt-1 mr-3"></i>
+                                        <div>
+                                            <span class="font-bold">竞品数据对比</span>
+                                            <p class="text-gray-600">与竞争对手的数据进行对比分析</p>
+                                        </div>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fa fa-check-circle text-purple-600 mt-1 mr-3"></i>
+                                        <div>
+                                            <span class="font-bold">用户行为分析</span>
+                                            <p class="text-gray-600">分析用户搜索习惯和行为模式</p>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                            
+                            <div>
+                                <h4 class="text-lg font-bold mb-3">交付内容：</h4>
+                                <ul class="space-y-3">
+                                    <li class="flex items-start">
+                                        <i class="fa fa-file-text-o text-secondary mt-1 mr-3"></i>
+                                        <span>每周数据报告</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fa fa-file-text-o text-secondary mt-1 mr-3"></i>
+                                        <span>每月优化策略报告</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            
+                            <div>
+                                <h4 class="text-lg font-bold mb-3">沟通服务：</h4>
+                                <ul class="space-y-3">
+                                    <li class="flex items-start">
+                                        <i class="fa fa-phone text-secondary mt-1 mr-3"></i>
+                                        <span>定期电话回访</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fa fa-comments text-secondary mt-1 mr-3"></i>
+                                        <span>优化建议沟通</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            
+                            <div class="bg-gray-50 p-6 rounded-xl">
+                                <h4 class="text-lg font-bold mb-3">预期效果：</h4>
+                                <ul class="space-y-2">
+                                    <li class="flex items-center">
+                                        <i class="fa fa-arrow-up text-green-600 mr-3"></i>
+                                        <span>营销ROI提升30-100%</span>
+                                    </li>
+                                    <li class="flex items-center">
+                                        <i class="fa fa-arrow-up text-green-600 mr-3"></i>
+                                        <span>获客成本降低20-50%</span>
+                                    </li>
+                                    <li class="flex items-center">
+                                        <i class="fa fa-arrow-up text-green-600 mr-3"></i>
+                                        <span>营销策略精准度显著提升</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    `
+                }
+            };
+            
+            // 打开弹窗
+            serviceButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const service = this.getAttribute('data-service');
+                    const details = serviceDetails[service];
+                    
+                    if (details) {
+                        modalTitle.textContent = details.title;
+                        modalContent.innerHTML = details.content;
+                        serviceModal.classList.remove('hidden');
+                        document.body.style.overflow = 'hidden';
+                    }
+                });
+            });
+            
+            // 关闭弹窗
+            closeModal.addEventListener('click', function() {
+                serviceModal.classList.add('hidden');
+                document.body.style.overflow = 'auto';
+            });
+            
+            // 点击弹窗外部关闭
+            serviceModal.addEventListener('click', function(e) {
+                if (e.target === serviceModal) {
+                    serviceModal.classList.add('hidden');
+                    document.body.style.overflow = 'auto';
+                }
+            });
+            
+            // 微信号弹窗
+            const wechatButtons = document.querySelectorAll('a[href="#"]');
+            const wechatModal = document.getElementById('wechat-modal');
+            const closeWechatModal = document.getElementById('close-wechat-modal');
+            const wechatCtaButton = document.getElementById('wechat-cta-button');
+            
+            wechatButtons.forEach(button => {
+                button.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const text = this.textContent.trim();
+                    if (text.includes('微信') || text.includes('WeChat')) {
+                        wechatModal.classList.remove('hidden');
+                        document.body.style.overflow = 'hidden';
+                    }
+                });
+            });
+            
+            wechatCtaButton.addEventListener('click', function() {
+                wechatModal.classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+            });
+            
+            closeWechatModal.addEventListener('click', function() {
+                wechatModal.classList.add('hidden');
+                document.body.style.overflow = 'auto';
+            });
+            
+            wechatModal.addEventListener('click', function(e) {
+                if (e.target === wechatModal) {
+                    wechatModal.classList.add('hidden');
+                    document.body.style.overflow = 'auto';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
